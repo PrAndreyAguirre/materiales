@@ -60,6 +60,35 @@
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
 
+  // el cursor "enciende" las palabras al pasar
+  document.addEventListener("mouseover", (e) => {
+    const w = e.target.closest && e.target.closest(".scrub .w");
+    if (!w) return;
+    w.classList.add("hot");
+    clearTimeout(w._t);
+    w._t = setTimeout(() => w.classList.remove("hot"), 900);
+  });
+
+  // música de fondo (YouTube, oculta). Empieza con el primer toque o clic.
+  const SONG = "tj1FpWQsyCg";
+  const mbtn = $("musicBtn");
+  let player = null, ready = false, want = false, userOff = false;
+  function setUI(on) { mbtn.classList.toggle("on", on); mbtn.setAttribute("aria-pressed", on); mbtn.setAttribute("aria-label", on ? "Pausar música" : "Activar música"); mbtn.querySelector("span").textContent = on ? "SONANDO" : "MÚSICA"; }
+  function play() { want = true; if (ready) { try { player.playVideo(); } catch (e) {} } setUI(true); }
+  function pause() { want = false; if (ready) { try { player.pauseVideo(); } catch (e) {} } setUI(false); }
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player("ytmusic", {
+      width: "200", height: "200", videoId: SONG,
+      playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: SONG, playsinline: 1, rel: 0, modestbranding: 1 },
+      events: { onReady: () => { ready = true; try { player.setVolume(30); } catch (e) {} if (want) play(); },
+        onStateChange: (e) => { if (e.data === 0) try { player.playVideo(); } catch (x) {} } },
+    });
+  };
+  const tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
+  mbtn.addEventListener("click", (e) => { e.stopPropagation(); if (mbtn.classList.contains("on")) { userOff = true; pause(); } else { userOff = false; play(); } });
+  const first = () => { if (!userOff && !want) play(); ["pointerdown", "touchend", "keydown"].forEach((t) => removeEventListener(t, first, true)); };
+  ["pointerdown", "touchend", "keydown"].forEach((t) => addEventListener(t, first, true));
+
   // aparecer al entrar
   const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
@@ -95,7 +124,7 @@
     // sobre mí
     $("about-text").textContent = s.about || s.intro || "";
     $("tags").innerHTML = (s.tags || []).map((t) => `<span>${esc(t)}</span>`).join("");
-    const pdfs = areas.reduce((n, a) => n + (a.materials || []).length, 0);
+    const pdfs = areas.reduce((n, a) => n + (a.materials || []).filter((m) => !m.folder).length, 0);
     $("stats").innerHTML = [
       ["pdfs", pdfs, "materiales para descargar"],
       ["clases", 18, "clases Hineni 2027"],
@@ -119,14 +148,14 @@
         <li${j >= LIM ? " hidden data-extra" : ""}>
           <span class="n">${String(j + 1).padStart(2, "0")}</span>
           <a class="t" href="${esc(safeUrl(m.file))}" target="_blank" rel="noopener"><b>${esc(m.title)}</b><small>${esc(m.description)}</small></a>
-          <a class="dl" href="${esc(safeUrl(m.file))}" download>DESCARGAR ↓</a>
+          ${m.folder ? `<a class="dl" href="${esc(safeUrl(m.file))}" target="_blank" rel="noopener">ABRIR CARPETA ↗</a>` : `<a class="dl" href="${esc(safeUrl(m.file))}" download>DESCARGAR ↓</a>`}
         </li>`).join("");
       const list = ms.length ? `<ul class="rows">${rows}</ul>` + (ms.length > LIM ? `<button class="more" data-more>VER LOS ${ms.length} ↓</button>` : "")
         : `<p class="empty">Pronto, aquí aparecerá el material de cada semana.</p>`;
       return `<article class="area reveal" id="${esc(a.id)}">
         <div class="area-head"><span class="area-no">${String(i + 1).padStart(2, "0")}</span>
           <h3 class="area-title">${esc(a.title)}</h3>
-          <div class="area-sub">${img}<p>${esc(a.description)}</p>${ms.length ? `<span class="count">${ms.length} PDF</span>` : ""}</div>
+          <div class="area-sub">${img}<p>${esc(a.description)}</p>${ms.length ? `<span class="count">${ms.length} ${ms.some((m) => m.folder) ? "CARPETAS" : "PDF"}</span>` : ""}</div>
         </div>${links}${list}</article>`;
     }).join("");
     $("areas").addEventListener("click", (e) => {
@@ -141,17 +170,25 @@
     // videos
     const vids = data.videos || [];
     $("videos-grid").innerHTML = !vids.length ? `<p class="empty">Pronto compartiré aquí mis videos cortos.</p>` : vids.map((v) => {
-      let media, cls = "";
-      if (v.type === "youtube") media = `<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg"><button class="play" data-yt="${esc(v.id)}" aria-label="Reproducir"><span>▶</span></button>`;
-      else if (v.type === "instagram") { cls = " tall"; media = `<iframe loading="lazy" src="https://www.instagram.com/p/${encodeURIComponent(v.id)}/embed" scrolling="no" allowtransparency="true" allowfullscreen></iframe>`; }
-      else if (v.type === "vimeo") media = `<iframe loading="lazy" src="https://player.vimeo.com/video/${esc(v.id)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-      else { cls = " tall"; media = `<video controls playsinline preload="metadata" src="${esc(safeUrl(v.file))}"></video>`; }
-      const link = v.type === "instagram" ? `<a class="vlink" href="https://www.instagram.com/p/${encodeURIComponent(v.id)}/" target="_blank" rel="noopener">Abrir en Instagram ↗</a>` : "";
-      return `<article class="vcard${cls}"><div class="vwrap">${media}</div><div class="vinfo"><h3>${esc(v.title)}</h3><p>${esc(v.description)}</p>${link}</div></article>`;
+      let media, cls = "", src, link = "";
+      if (v.type === "youtube") {
+        const th = `https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg`;
+        cls = " yt"; src = "YouTube · Pr. Andrey Aguirre";
+        media = `<img class="bg" loading="lazy" alt="" src="${th}"><div class="mid"><div class="clip"><img loading="lazy" alt="" src="${th}"><button class="play" data-yt="${esc(v.id)}" aria-label="Reproducir"><span>▶</span></button></div></div><div class="cap"><b>${esc(v.title)}</b></div>`;
+        link = `https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}`;
+      } else if (v.type === "instagram") {
+        src = "Instagram · @ministro_andrey";
+        media = `<iframe loading="lazy" src="https://www.instagram.com/p/${encodeURIComponent(v.id)}/embed" scrolling="no" allowtransparency="true" allowfullscreen></iframe>`;
+        link = `https://www.instagram.com/p/${encodeURIComponent(v.id)}/`;
+      } else if (v.type === "vimeo") { src = v.title || "Vimeo"; media = `<iframe loading="lazy" src="https://player.vimeo.com/video/${esc(v.id)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`; }
+      else { src = v.title || "Video"; media = `<video controls playsinline preload="metadata" src="${esc(safeUrl(v.file))}"></video>`; }
+      const open = link ? `<a class="vlink" href="${link}" target="_blank" rel="noopener">${v.type === "youtube" ? "Ver en YouTube" : "Abrir en Instagram"} ↗</a>` : "";
+      return `<article class="vcard${cls}"><div class="vwrap${cls}">${media}</div><div class="vinfo"><p>${esc(src)}</p>${open}</div></article>`;
     }).join("");
     $("videos-grid").addEventListener("click", (e) => {
       const b = e.target.closest("[data-yt]");
       if (!b) return;
+      userOff = true; pause();
       b.parentElement.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     });
     const social = data.social || [];
