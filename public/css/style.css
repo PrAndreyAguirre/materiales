@@ -135,8 +135,8 @@ body:not(.is-loading) .name .ln:nth-child(2) .dots{transition-delay:.16s}
 .giant{margin:0 0 20px;font:400 clamp(4.4rem,20vw,19rem)/.86 var(--display)}
 .contact-text{font-size:clamp(1.1rem,2vw,1.6rem);margin:0 0 30px}
 .contact-text a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
-.sigbox{display:inline-block;background:var(--gray);padding:18px 30px;border-radius:4px}
-.sigbox img{display:block;width:min(240px,60vw);mix-blend-mode:multiply}
+.sigbox{display:inline-block;padding:6px 0}
+.sigbox img{display:block;width:min(300px,70vw);filter:brightness(0) invert(1)}
 footer{max-width:1400px;margin:90px auto 0;padding:26px var(--pad) 46px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
