@@ -4,7 +4,7 @@
   const safeUrl = (u) => { u = String(u || ""); return /^\s*(javascript|data):/i.test(u) ? "#" : u; };
 
   // intro
-  setTimeout(() => document.body.classList.remove("is-loading"), 1100);
+  setTimeout(() => document.body.classList.remove("is-loading"), 2200);
   $("year").textContent = new Date().getFullYear();
 
   // menú
