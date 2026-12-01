@@ -141,11 +141,13 @@
     // videos
     const vids = data.videos || [];
     $("videos-grid").innerHTML = !vids.length ? `<p class="empty">Pronto compartiré aquí mis videos cortos.</p>` : vids.map((v) => {
-      let media;
+      let media, cls = "";
       if (v.type === "youtube") media = `<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg"><button class="play" data-yt="${esc(v.id)}" aria-label="Reproducir"><span>▶</span></button>`;
+      else if (v.type === "instagram") { cls = " tall"; media = `<iframe loading="lazy" src="https://www.instagram.com/p/${encodeURIComponent(v.id)}/embed" scrolling="no" allowtransparency="true" allowfullscreen></iframe>`; }
       else if (v.type === "vimeo") media = `<iframe loading="lazy" src="https://player.vimeo.com/video/${esc(v.id)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-      else media = `<video controls playsinline preload="metadata" src="${esc(safeUrl(v.file))}"></video>`;
-      return `<article class="vcard"><div class="vwrap">${media}</div><div class="vinfo"><h3>${esc(v.title)}</h3><p>${esc(v.description)}</p></div></article>`;
+      else { cls = " tall"; media = `<video controls playsinline preload="metadata" src="${esc(safeUrl(v.file))}"></video>`; }
+      const link = v.type === "instagram" ? `<a class="vlink" href="https://www.instagram.com/p/${encodeURIComponent(v.id)}/" target="_blank" rel="noopener">Abrir en Instagram ↗</a>` : "";
+      return `<article class="vcard${cls}"><div class="vwrap">${media}</div><div class="vinfo"><h3>${esc(v.title)}</h3><p>${esc(v.description)}</p>${link}</div></article>`;
     }).join("");
     $("videos-grid").addEventListener("click", (e) => {
       const b = e.target.closest("[data-yt]");
