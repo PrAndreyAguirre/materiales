@@ -5,8 +5,8 @@
     "tagline": "Heme aquí, envíame a mí",
     "verse": "Isaías 6:8",
     "intro": "Material para estudiar la Palabra, predicar con pasión y llevar a otros a Jesús. Aquí encuentras cada semana la lección de Escuela Sabática, sermones, capacitaciones y la Escuela Misionera Hineni. Todo gratis, para descargar y compartir.",
-    "email": "ministro.andrey@gmail.com",
-    "whatsapp": "573102675346",
+    "email": "tucorreo@ejemplo.com",
+    "whatsapp": "",
     "photo": "img/andrey.jpg",
     "signature": "img/firma.png",
     "org": "Asociación Central de Colombia",
@@ -187,19 +187,16 @@
   "social": [
     {
       "label": "Instagram",
-      "url": "https://www.instagram.com/ministro_andrey/?hl=es-la"
+      "url": "https://instagram.com/"
     },
     {
       "label": "Facebook",
-      "url": "https://www.facebook.com/PrAAguirre"
+      "url": "https://facebook.com/"
     },
     {
       "label": "TikTok",
-      "url": "https://www.tiktok.com/@andreyaguirre12?lang=es"
-    },
-    {
-      "label": "Youtube",
-      "url": "https://www.youtube.com/@andreyaguirre"
+      "url": "https://tiktok.com/"
+    }
   ],
   "gallery": []
 }
