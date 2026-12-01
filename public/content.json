@@ -183,7 +183,80 @@
       "image": "img/logo-viviendo-la-mision.png"
     }
   ],
-  "videos": [],
+  "videos": [
+    {
+      "type": "instagram",
+      "id": "Df993cARuXH",
+      "title": "Video en Instagram",
+      "description": "@ministro_andrey"
+    },
+    {
+      "type": "instagram",
+      "id": "DfoLgTOubXn",
+      "title": "Video en Instagram",
+      "description": "@ministro_andrey"
+    },
+    {
+      "type": "instagram",
+      "id": "DfVW2g3tRD_",
+      "title": "Video en Instagram",
+      "description": "@ministro_andrey"
+    },
+    {
+      "type": "youtube",
+      "id": "Hg8vbjoVx2g",
+      "title": "El antiguo Secreto",
+      "description": "Pr. Andrey Aguirre · YouTube"
+    },
+    {
+      "type": "youtube",
+      "id": "RdQh2jf008U",
+      "title": "Preguntas contemporáneas",
+      "description": "Pr. Andrey Aguirre · YouTube"
+    },
+    {
+      "type": "youtube",
+      "id": "6ElZOyLu8rQ",
+      "title": "¿Quién es el Espíritu Santo? Parte 1",
+      "description": "Pr. Andrey Aguirre · YouTube"
+    },
+    {
+      "type": "youtube",
+      "id": "YaOqjYJSI5w",
+      "title": "Le creo a mi Creador",
+      "description": "Pr. Andrey Aguirre · YouTube"
+    },
+    {
+      "type": "youtube",
+      "id": "0CTpXKFDcZk",
+      "title": "El ADN peligroso dentro de la iglesia",
+      "description": "Pr. Andrey Aguirre · YouTube"
+    },
+    {
+      "type": "youtube",
+      "id": "hcRjghMeVG4",
+      "title": "Los valientes de Dios",
+      "description": "Pr. Andrey Aguirre · YouTube"
+    },
+    {
+      "type": "youtube",
+      "id": "LR5183xqCik",
+      "title": "¿Qué significa el pecado imperdonable?",
+      "description": "Pr. Andrey Aguirre · YouTube"
+    },
+    {
+      "type": "youtube",
+      "id": "7QPBdvntKOs",
+      "title": "Ya sabemos la fecha del fin del mundo",
+      "description": "Pr. Andrey Aguirre · YouTube"
+    },
+    {
+      "type": "youtube",
+      "id": "qA_WxJrZj_s",
+      "title": "¿Dios escucha nuestras oraciones?",
+      "description": "Pr. Andrey Aguirre · YouTube"
+    }
+  ],
   "social": [
     {
       "label": "Instagram",
