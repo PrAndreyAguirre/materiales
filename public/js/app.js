@@ -1,212 +1,179 @@
 (function () {
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const safeUrl = (u) => (/^(https?:|mailto:|pdfs\/|videos\/|img\/)/.test(u) ? u : "#");
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const store = {
-    get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
-  };
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (u) => { u = String(u || ""); return /^\s*(javascript|data):/i.test(u) ? "#" : u; };
 
-  /* ---------- intro (siempre se quita, aunque algo falle) ---------- */
-  setTimeout(() => document.body.classList.remove("is-loading"), reduced ? 0 : 1500);
-
-  /* ---------- tema día / noche ---------- */
-  function setTheme(t) {
-    document.body.dataset.theme = t;
-    $("themeLabel").textContent = t === "dark" ? "De día" : "De noche";
-    const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.content = t === "dark" ? "#0f0a07" : "#f6eddc";
-    store.set("theme", t);
-  }
-  setTheme(store.get("theme") === "light" ? "light" : "dark");
-  $("themeBtn").addEventListener("click", () => setTheme(document.body.dataset.theme === "dark" ? "light" : "dark"));
-
-  /* ---------- menú ---------- */
-  const overlay = $("overlay"), menuBtn = $("menuBtn");
-  function toggleMenu(open) {
-    overlay.classList.toggle("open", open);
-    menuBtn.setAttribute("aria-expanded", open);
-    document.body.style.overflow = open ? "hidden" : "";
-  }
-  menuBtn.addEventListener("click", () => toggleMenu(!overlay.classList.contains("open")));
-  overlay.addEventListener("click", (e) => { if (e.target.closest("a")) toggleMenu(false); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleMenu(false); });
+  // intro
+  setTimeout(() => document.body.classList.remove("is-loading"), 1100);
   $("year").textContent = new Date().getFullYear();
 
-  /* ---------- luz que sigue al mouse (solo con mouse) ---------- */
-  const glow = $("cursorGlow");
-  if (!reduced && window.matchMedia("(hover: hover)").matches) {
+  // menú
+  const overlay = $("overlay"), btn = $("menuBtn");
+  function toggleMenu(open) {
+    overlay.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open);
+    btn.querySelector("span").textContent = open ? "CERRAR" : "MENÚ";
+  }
+  btn.addEventListener("click", () => toggleMenu(!overlay.classList.contains("open")));
+  overlay.addEventListener("click", (e) => { if (e.target.closest("a")) toggleMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleMenu(false); });
+
+  // cursor (solo con ratón)
+  const cur = $("cursor");
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
     document.body.classList.add("has-pointer");
-    let gx = 0, gy = 0, tx = 0, ty = 0;
-    window.addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; });
-    (function loop() {
-      gx += (tx - gx) * 0.08; gy += (ty - gy) * 0.08;
-      glow.style.transform = `translate(${gx}px,${gy}px)`;
-      requestAnimationFrame(loop);
-    })();
+    addEventListener("mousemove", (e) => { cur.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, { passive: true });
+    document.addEventListener("mouseover", (e) => cur.classList.toggle("big", !!e.target.closest("a,button")));
   }
 
-  /* ---------- portada: la luz crece y la cita se revela con el scroll ---------- */
-  const hero = document.querySelector(".hero");
-  const clamp01 = (x) => Math.max(0, Math.min(1, x));
-  let words = [];
+  // palabras que se "encienden" al desplazarse
+  let scrubs = [];
+  function prepScrub(el) {
+    if (el.dataset.done) return;
+    el.dataset.done = 1;
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const f = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach((t) => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) f.appendChild(document.createTextNode(t));
+            else { const sp = document.createElement("span"); sp.className = "w"; sp.textContent = t; f.appendChild(sp); }
+          });
+          n.replaceWith(f);
+        } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n);
+      });
+    };
+    walk(el);
+  }
   function onScroll() {
-    const max = hero.offsetHeight - window.innerHeight;
-    const p = clamp01(window.scrollY / Math.max(1, max));
-    hero.style.setProperty("--p", p.toFixed(4));
-    hero.style.setProperty("--t", (1 - clamp01((p - 0.34) / 0.14)).toFixed(3));
-    const q = clamp01((p - 0.46) / 0.42);
-    const n = words.length;
-    words.forEach((w, i) => { w.style.opacity = (0.07 + 0.93 * clamp01(q * n - i)).toFixed(3); });
-    $("quote").classList.toggle("done", q > 0.98);
+    const vh = innerHeight;
+    scrubs.forEach((el) => {
+      const ws = el.querySelectorAll(".w");
+      if (!ws.length) return;
+      const r = el.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (vh * 0.88 - r.top) / (vh * 0.55 + Math.min(r.height, vh * 0.6))));
+      const n = p * ws.length;
+      ws.forEach((w, i) => { w.style.color = i < n ? "var(--text)" : ""; });
+    });
   }
-  let ticking = false;
-  window.addEventListener("scroll", () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); }
-  }, { passive: true });
-  window.addEventListener("resize", onScroll);
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
 
-  /* ---------- partículas de luz (calma) ---------- */
-  (function motes() {
-    if (reduced) return;
-    const cv = $("motes"), ctx = cv.getContext("2d");
-    let W, H, dots = [];
-    function size() {
-      const d = Math.min(window.devicePixelRatio || 1, 2);
-      W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-      const n = W < 700 ? 26 : 48;
-      dots = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 0.6 + Math.random() * 1.8, v: 0.1 + Math.random() * 0.28, a: 0.15 + Math.random() * 0.5, ph: Math.random() * 6.28 }));
-    }
-    size(); window.addEventListener("resize", size);
-    let t = 0;
-    (function frame() {
-      t += 0.01; ctx.clearRect(0, 0, W, H);
-      const rgb = document.body.dataset.theme === "dark" ? "255,190,110" : "184,80,47";
-      for (const d of dots) {
-        d.y -= d.v; d.x += Math.sin(t + d.ph) * 0.25;
-        if (d.y < -6) { d.y = H + 6; d.x = Math.random() * W; }
-        ctx.beginPath(); ctx.fillStyle = `rgba(${rgb},${(d.a * (0.6 + 0.4 * Math.sin(t * 2 + d.ph))).toFixed(3)})`;
-        ctx.arc(d.x, d.y, d.r, 0, 6.283); ctx.fill();
-      }
-      requestAnimationFrame(frame);
-    })();
-  })();
+  // aparecer al entrar
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.08 }) : null;
+  const watch = (root) => root.querySelectorAll(".reveal").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
 
-  /* ---------- aparición al hacer scroll ---------- */
-  const io = "IntersectionObserver" in window
-    ? new IntersectionObserver((entries) => entries.forEach((en) => {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-      }), { threshold: 0.12 })
-    : null;
-  const watch = (root) => root.querySelectorAll(".reveal, .bars").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
-
-  /* ---------- contenido ---------- */
   fetch("content.json", { cache: "no-cache" }).then((r) => r.json()).then(build).catch(() => {
-    $("areas").innerHTML = "<p class='empty' style='padding:120px 20px'>No se pudo cargar el contenido.</p>";
+    $("areas").innerHTML = "<p class='empty'>No se pudo cargar el contenido.</p>";
   });
 
   function build(data) {
     const s = data.site || {};
-    document.title = s.title + " – " + (s.subtitle || "");
-    $("brand").textContent = (s.title || "").replace(/^Pr\.\s*/i, "");
+    const areas = data.areas || [];
+    document.title = (s.title || "") + " – " + (s.subtitle || "");
+    $("brand").textContent = (s.title || "").replace(/^Pr\.\s*/i, "").toUpperCase();
     $("footer-name").textContent = s.title || "";
     $("footer-org").textContent = s.org || "";
-    $("intro-text").textContent = s.intro || "";
-    $("lede").textContent = s.intro || "";
-    $("verse").textContent = s.verse || "";
+    $("kicker").textContent = s.kicker || "PASTOR";
     if (s.photo) $("photo").src = s.photo; else $("photo").remove();
-    if (s.signature) $("signature").src = s.signature; else $("signature").remove();
+    if (s.signature) $("signature").src = s.signature;
 
-    // Título: "Heme aquí, envíame a mí" → dos líneas grandes + subtítulo en caligrafía
+    // nombre en trama de puntos, una palabra por línea
+    const nm = (s.title || "").replace(/^Pr\.\s*/i, "").split(/\s+/).filter(Boolean);
+    $("name").setAttribute("aria-label", nm.join(" "));
+    $("name").innerHTML = nm.map((w) => `<span class="ln" aria-hidden="true"><span class="dots">${esc(w)}</span></span>`).join("");
+
+    // frase: acento en la segunda parte
     const parts = String(s.tagline || "").split(/,\s*/);
-    const words = (parts[0] || "").split(" ").filter(Boolean).slice(0, 3);
-    $("title").setAttribute("aria-label", parts[0] || "");
-    $("title").innerHTML = words.map((w) =>
-      `<span class="line"><span><span class="script">${esc(w[0])}</span><span class="serif">${esc(w.slice(1))}</span></span></span>`).join("");
-    $("tagline2").textContent = parts.slice(1).join(", ");
+    $("tagline").innerHTML = esc(parts[0] || "") + (parts[1] ? ",<br><b>" + esc(parts[1]) + "</b>" : "");
+    $("role").textContent = s.role || s.subtitle || "";
+    $("meta").textContent = [s.org, s.verse].filter(Boolean).join(" · ");
 
-    // Cita
+    // sobre mí
+    $("about-text").textContent = s.about || s.intro || "";
+    $("tags").innerHTML = (s.tags || []).map((t) => `<span>${esc(t)}</span>`).join("");
+    const pdfs = areas.reduce((n, a) => n + (a.materials || []).length, 0);
+    $("stats").innerHTML = [
+      ["pdfs", pdfs, "materiales para descargar"],
+      ["clases", 18, "clases Hineni 2027"],
+      ["total", "–", "visitas"],
+      ["cities", "–", "ciudades"],
+    ].map((x) => `<div><strong id="stat-${x[0]}">${x[1]}</strong><span>${x[2]}</span></div>`).join("");
+
+    // cita
     const qd = s.quote || {};
-    if (qd.text) {
-      $("quoteText").innerHTML = String(qd.text).split(/\s+/).map((w) => `<span class="w">${esc(w)}</span>`).join(" ");
-      $("quoteCite").textContent = qd.author || "";
-      words = Array.from(document.querySelectorAll("#quoteText .w"));
-    } else { $("quote").remove(); }
+    if (qd.text) { $("quoteText").textContent = qd.text; $("quoteCite").textContent = qd.author || ""; }
+    else $("cita").remove();
 
-    const areas = data.areas || [];
-    $("stat-pdfs").textContent = areas.reduce((n, a) => n + (a.materials || []).length, 0);
-
-    // Capítulos
+    // materiales por área
+    const LIM = 5;
     $("areas").innerHTML = areas.map((a, i) => {
       const links = (a.links || []).map((l) =>
-        `<a class="pill" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)} <span>→</span></a>`).join("");
-      const img = a.image ? `<img class="area-img" src="${esc(safeUrl(a.image))}" alt="">` : "";
-      const mats = (a.materials || []).map((m, j) => `
-        <li>
+        `<a class="pill" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)} →</a>`).join("");
+      const img = a.image ? `<img src="${esc(safeUrl(a.image))}" alt="">` : "";
+      const ms = a.materials || [];
+      const rows = ms.map((m, j) => `
+        <li${j >= LIM ? " hidden data-extra" : ""}>
           <span class="n">${String(j + 1).padStart(2, "0")}</span>
           <a class="t" href="${esc(safeUrl(m.file))}" target="_blank" rel="noopener"><b>${esc(m.title)}</b><small>${esc(m.description)}</small></a>
-          <a class="dl" href="${esc(safeUrl(m.file))}" download>Descargar ↓</a>
+          <a class="dl" href="${esc(safeUrl(m.file))}" download>DESCARGAR ↓</a>
         </li>`).join("");
-      const list = mats ? `<ul class="list">${mats}</ul>` : `<p class="empty">Pronto, aquí aparecerá el material de cada semana.</p>`;
-      return `<section class="chapter" id="${esc(a.id)}">
-        <div class="chapter-head reveal">
-          <span class="num">${String(i + 1).padStart(2, "0")}</span>
-          <p class="kicker">${esc(a.icon)} Capítulo ${i + 1}</p>
-          <h2>${esc(a.title)}</h2>
-          ${img}<p>${esc(a.description)}</p>${links}
-        </div>
-        <div class="chapter-body reveal">${list}</div>
-      </section>`;
+      const list = ms.length ? `<ul class="rows">${rows}</ul>` + (ms.length > LIM ? `<button class="more" data-more>VER LOS ${ms.length} ↓</button>` : "")
+        : `<p class="empty">Pronto, aquí aparecerá el material de cada semana.</p>`;
+      return `<article class="area reveal" id="${esc(a.id)}">
+        <div class="area-head"><span class="area-no">${String(i + 1).padStart(2, "0")}</span>
+          <h3 class="area-title">${esc(a.title)}</h3>
+          <div class="area-sub">${img}<p>${esc(a.description)}</p>${ms.length ? `<span class="count">${ms.length} PDF</span>` : ""}</div>
+        </div>${links}${list}</article>`;
     }).join("");
+    $("areas").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-more]");
+      if (!b) return;
+      const ul = b.previousElementSibling, open = b.dataset.open !== "1";
+      ul.querySelectorAll("[data-extra]").forEach((li) => (li.hidden = !open));
+      b.dataset.open = open ? "1" : "0";
+      b.textContent = open ? "VER MENOS ↑" : `VER LOS ${ul.children.length} ↓`;
+    });
 
-    // Videos
+    // videos
     const vids = data.videos || [];
-    if (!vids.length) {
-      $("videos-grid").innerHTML = `<p class="empty">Pronto compartiré aquí mis videos cortos.</p>`;
-    } else {
-      $("videos-grid").innerHTML = vids.map((v) => {
-        let media;
-        if (v.type === "youtube") {
-          media = `<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg"><button class="play" data-yt="${esc(v.id)}" aria-label="Reproducir"><span>▶</span></button>`;
-        } else if (v.type === "vimeo") {
-          media = `<iframe loading="lazy" src="https://player.vimeo.com/video/${esc(v.id)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-        } else {
-          media = `<video controls playsinline preload="metadata" src="${esc(safeUrl(v.file))}"></video>`;
-        }
-        return `<article class="vcard"><div class="vwrap">${media}</div><div class="vinfo"><h3>${esc(v.title)}</h3><p>${esc(v.description)}</p></div></article>`;
-      }).join("");
-    }
+    $("videos-grid").innerHTML = !vids.length ? `<p class="empty">Pronto compartiré aquí mis videos cortos.</p>` : vids.map((v) => {
+      let media;
+      if (v.type === "youtube") media = `<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg"><button class="play" data-yt="${esc(v.id)}" aria-label="Reproducir"><span>▶</span></button>`;
+      else if (v.type === "vimeo") media = `<iframe loading="lazy" src="https://player.vimeo.com/video/${esc(v.id)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      else media = `<video controls playsinline preload="metadata" src="${esc(safeUrl(v.file))}"></video>`;
+      return `<article class="vcard"><div class="vwrap">${media}</div><div class="vinfo"><h3>${esc(v.title)}</h3><p>${esc(v.description)}</p></div></article>`;
+    }).join("");
     $("videos-grid").addEventListener("click", (e) => {
       const b = e.target.closest("[data-yt]");
       if (!b) return;
       b.parentElement.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     });
     const social = data.social || [];
-    $("social").innerHTML = social.length
-      ? "Más videos en: " + social.map((x) => `<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("")
-      : "";
+    $("social").innerHTML = social.length ? "Más videos en: " + social.map((x) => `<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("") : "";
 
-    // Galería de fotos (opcional)
+    // galería
     const gal = data.gallery || [];
     if (gal.length) {
       $("momentos").hidden = false;
-      $("gallery-strip").innerHTML = gal.map((g) =>
-        `<figure><img loading="lazy" src="${esc(safeUrl(g.src))}" alt="${esc(g.caption || "")}">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join("");
+      $("gallery-strip").innerHTML = gal.map((g) => `<figure><img loading="lazy" src="${esc(safeUrl(g.src))}" alt="${esc(g.caption || "")}">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join("");
     }
 
-    // Contacto
-    const contact = [];
-    if (s.email) contact.push(`Escríbeme a <a href="mailto:${esc(s.email)}"><strong>${esc(s.email)}</strong></a>`);
-    if (s.whatsapp) contact.push(`o por <a href="https://wa.me/${esc(s.whatsapp)}" target="_blank" rel="noopener"><strong>WhatsApp</strong></a>`);
-    $("contact-text").innerHTML = contact.join(" ");
+    // contacto
+    const c = [];
+    if (s.email) c.push(`Escríbeme a <a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`);
+    if (s.whatsapp) c.push(`o por <a href="https://wa.me/${esc(s.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>`);
+    $("contact-text").innerHTML = c.join(" ");
 
+    document.querySelectorAll(".scrub").forEach((el) => { prepScrub(el); scrubs.push(el); });
     watch(document);
     onScroll();
     loadVisits();
   }
 
-  /* ---------- visitas por ciudad ---------- */
   async function loadVisits() {
     try {
       if (!sessionStorage.getItem("visited")) {
@@ -215,12 +182,12 @@
       }
       const st = await (await fetch("/api/stats", { cache: "no-store" })).json();
       $("stat-total").textContent = st.total;
-      $("visitCount").textContent = st.total;
       $("stat-cities").textContent = st.cities.length;
-      $("visits-note").textContent = st.cities.length ? "Estas son las ciudades desde donde nos han visitado:" : "Aún no hay visitas registradas.";
+      $("visits-note").textContent = st.cities.length ? "Ciudades desde donde nos han visitado:" : "Aún no hay visitas registradas.";
       const max = Math.max(1, ...st.cities.map((c) => c.count));
       $("city-list").innerHTML = st.cities.slice(0, 30).map((c) =>
         `<li><i style="width:${(c.count / max) * 100}%"></i><span>${esc(c.city)}${c.country ? ", " + esc(c.country) : ""}</span><strong>${c.count}</strong></li>`).join("");
+      requestAnimationFrame(() => $("city-list").classList.add("in"));
     } catch (e) {
       $("visits-note").textContent = "El contador de visitas se activa cuando el sitio está publicado.";
     }
