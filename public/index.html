@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pr. Andrey Aguirre</title>
+<meta name="description" content="Material de Escuela Sabática, Evangelismo y Escuela Misionera Hineni para descargar.">
+<meta name="theme-color" content="#0f0a07">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark" class="is-loading">
+
+<div class="intro" id="intro" aria-hidden="true"><span>Hineni</span></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="overlay"><i></i><i></i><span>Menú</span></button>
+  <a class="brand" href="#inicio" id="brand">Andrey Aguirre</a>
+  <div class="top-r">
+    <button class="theme-btn" id="themeBtn" aria-label="Cambiar entre noche y día"><span id="themeLabel">De día</span></button>
+    <a class="visits-link" href="#visitas">Visitas&nbsp;( <span id="visitCount">0</span> )</a>
+  </div>
+</header>
+
+<nav class="overlay" id="overlay" aria-label="Menú principal">
+  <a href="#inicio">Inicio</a>
+  <a href="#areas">Materiales</a>
+  <a href="#videos">Videos</a>
+  <a href="#visitas">Visitas</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="hero-pin">
+    <canvas class="motes" id="motes" aria-hidden="true"></canvas>
+    <div class="halo" id="halo"></div>
+    <div class="rays" aria-hidden="true"></div>
+    <figure class="portrait"><img id="photo" alt="Pr. Andrey Aguirre" onerror="this.remove()"></figure>
+
+    <h1 class="title" id="title" aria-label="Heme aquí"></h1>
+    <p class="subtitle script" id="tagline2"></p>
+    <p class="hero-side"><span id="verse"></span></p>
+    <p class="hero-intro" id="intro-text"></p>
+
+    <blockquote class="quote" id="quote" aria-live="polite">
+      <p id="quoteText"></p>
+      <cite id="quoteCite"></cite>
+    </blockquote>
+    <a class="explore" href="#areas"><span>Explorar</span></a>
+  </div>
+</section>
+
+<main>
+  <p class="lede reveal" id="lede"></p>
+  <section class="areas" id="areas"></section>
+
+  <section class="gallery" id="momentos" hidden>
+    <div class="sec-head reveal">
+      <p class="kicker">Caminando juntos</p>
+      <h2>Momentos de ministerio</h2>
+    </div>
+    <div class="strip" id="gallery-strip"></div>
+  </section>
+
+  <section class="videos" id="videos">
+    <div class="sec-head reveal">
+      <p class="kicker">Palabra en movimiento</p>
+      <h2>Videos cortos</h2>
+    </div>
+    <div class="track" id="videos-grid"></div>
+    <p class="social reveal" id="social"></p>
+  </section>
+
+  <section class="visits" id="visitas">
+    <div class="sec-head reveal">
+      <p class="kicker">Gracias por acompañarnos</p>
+      <h2>Nos visitan desde…</h2>
+    </div>
+    <div class="visits-stats reveal">
+      <div><strong id="stat-total">–</strong><span>visitas</span></div>
+      <div><strong id="stat-cities">–</strong><span>ciudades</span></div>
+      <div><strong id="stat-pdfs">–</strong><span>materiales</span></div>
+    </div>
+    <p class="muted" id="visits-note">Cargando…</p>
+    <ol class="bars" id="city-list"></ol>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="paper reveal">
+      <p class="kicker">Contacto</p>
+      <h2 class="script">Hablemos</h2>
+      <p id="contact-text"></p>
+      <img id="signature" class="sig" alt="Firma de Andrey Aguirre" onerror="this.remove()">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="footer-name"></span> · <span id="footer-org"></span> · © <span id="year"></span><br>
+  Contamos visitas por ciudad; no guardamos direcciones IP ni datos personales.
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
