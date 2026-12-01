@@ -29,14 +29,63 @@
       "id": "escuela-sabatica",
       "icon": "📖",
       "title": "Escuela Sabática",
-      "description": "Material semanal de la lección, capacitaciones para maestros y el examencito de la semana.",
+      "description": "4.º trimestre 2026 · Cada carpeta trae el estudio del alumno, la guía del maestro y la presentación de la semana.",
       "links": [
         {
           "label": "Hacer el examencito semanal · Yo estudio mi lección",
           "url": "https://tinyurl.com/YoEstudioMiLeccion"
         }
       ],
-      "materials": []
+      "materials": [
+        {
+          "title": "Lección 1 · El Creador habla",
+          "description": "Estudio, guía del maestro y presentación",
+          "file": "https://asocentral-my.sharepoint.com/:f:/g/personal/evangelismo_asocentral_org/IgAN5lhPUmO2R62BP-o4JasfAcZB4VtOXjbOWzSLRYOzYtM?e=yfUZdA",
+          "folder": true
+        },
+        {
+          "title": "Lección 2 · El llamado de un profeta",
+          "description": "Estudio, guía del maestro y presentación",
+          "file": "https://asocentral-my.sharepoint.com/:f:/g/personal/evangelismo_asocentral_org/IgAN5lhPUmO2R62BP-o4JasfAcZB4VtOXjbOWzSLRYOzYtM?e=yfUZdA",
+          "folder": true
+        },
+        {
+          "title": "Lección 3 · Profetas del Antiguo Testamento",
+          "description": "Estudio, guía del maestro y presentación",
+          "file": "https://asocentral-my.sharepoint.com/:f:/g/personal/evangelismo_asocentral_org/IgAN5lhPUmO2R62BP-o4JasfAcZB4VtOXjbOWzSLRYOzYtM?e=yfUZdA",
+          "folder": true
+        },
+        {
+          "title": "Lección 4 · Profetas del Nuevo Testamento",
+          "description": "Estudio, guía del maestro y presentación",
+          "file": "https://asocentral-my.sharepoint.com/:f:/g/personal/evangelismo_asocentral_org/IgAN5lhPUmO2R62BP-o4JasfAcZB4VtOXjbOWzSLRYOzYtM?e=yfUZdA",
+          "folder": true
+        },
+        {
+          "title": "Lección 5 · Revelación e inspiración",
+          "description": "Estudio, guía del maestro y presentación",
+          "file": "https://asocentral-my.sharepoint.com/:f:/g/personal/evangelismo_asocentral_org/IgAN5lhPUmO2R62BP-o4JasfAcZB4VtOXjbOWzSLRYOzYtM?e=yfUZdA",
+          "folder": true
+        },
+        {
+          "title": "Lección 6 · Los escritos proféticos",
+          "description": "Estudio, guía del maestro y presentación",
+          "file": "https://asocentral-my.sharepoint.com/:f:/g/personal/evangelismo_asocentral_org/IgAN5lhPUmO2R62BP-o4JasfAcZB4VtOXjbOWzSLRYOzYtM?e=yfUZdA",
+          "folder": true
+        },
+        {
+          "title": "Lección 7 · Escuchen esto",
+          "description": "Estudio, guía del maestro y presentación",
+          "file": "https://asocentral-my.sharepoint.com/:f:/g/personal/evangelismo_asocentral_org/IgAN5lhPUmO2R62BP-o4JasfAcZB4VtOXjbOWzSLRYOzYtM?e=yfUZdA",
+          "folder": true
+        },
+        {
+          "title": "Lección 8 · Interpretación de los escritos proféticos",
+          "description": "Estudio, guía del maestro y presentación",
+          "file": "https://asocentral-my.sharepoint.com/:f:/g/personal/evangelismo_asocentral_org/IgAN5lhPUmO2R62BP-o4JasfAcZB4VtOXjbOWzSLRYOzYtM?e=yfUZdA",
+          "folder": true
+        }
+      ]
     },
     {
       "id": "evangelismo",
