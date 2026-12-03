@@ -90,7 +90,7 @@ body:not(.is-loading) .name .ln:nth-child(2) .dots{transition-delay:.16s}
 .scrub .w.hot{color:var(--gold)!important;transition:color .05s}
 .dark .scrub .w{color:var(--dim)}
 
-.about-text{margin:0 0 30px;max-width:30em;font:400 clamp(1.4rem,2.8vw,2.3rem)/1.35 var(--serif)}
+.about-text{margin:0 0 30px;max-width:42em;font:400 clamp(1.05rem,1.75vw,1.45rem)/1.55 var(--serif)}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:42px}
 .tags span{padding:9px 18px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:.88rem;color:var(--text);transition:background .25s,color .25s,border-color .25s}
 .tags span:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
