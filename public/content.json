@@ -7,7 +7,7 @@
     "intro": "Material para estudiar la Palabra, predicar con pasión y llevar a otros a Jesús. Aquí encuentras cada semana la lección de Escuela Sabática, sermones, capacitaciones y la Escuela Misionera Hineni. Todo gratis, para descargar y compartir.",
     "email": "ministro.andrey@gmail.com",
     "whatsapp": "573102675346",
-    "photo": "img/andrey.jpg",
+    "photo": "img/andrey-dorado.jpg",
     "signature": "img/firma.png",
     "org": "Asociación Central de Colombia",
     "quote": {
@@ -324,5 +324,26 @@
       "url": "https://www.youtube.com/@andreyaguirre"
     }
   ],
-  "gallery": []
+  "gallery": [
+    {
+      "src": "img/predicando.jpg",
+      "caption": "Compartiendo la Palabra"
+    },
+    {
+      "src": "img/grupo.jpg",
+      "caption": "Estudiando la Biblia juntos"
+    },
+    {
+      "src": "img/biblia-luz.jpg",
+      "caption": "Con la Biblia como guía"
+    },
+    {
+      "src": "img/amanecer.jpg",
+      "caption": "Un nuevo día para servir"
+    },
+    {
+      "src": "img/oracion.jpg",
+      "caption": "En oración"
+    }
+  ]
 }
