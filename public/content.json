@@ -349,34 +349,5 @@
       "url": "https://www.youtube.com/@andreyaguirre"
     }
   ],
-  "gallery": [
-    {
-      "src": "img/predicando.jpg",
-      "caption": "Compartiendo la Palabra"
-    },
-    {
-      "src": "img/grupo.jpg",
-      "caption": "Estudiando la Biblia juntos"
-    },
-    {
-      "src": "img/biblia-luz.jpg",
-      "caption": "Con la Biblia como guía"
-    },
-    {
-      "src": "img/amanecer.jpg",
-      "caption": "Un nuevo día para servir"
-    },
-    {
-      "src": "img/oracion.jpg",
-      "caption": "En oración"
-    },
-    {
-      "src": "img/pergamino.jpg",
-      "caption": "Escrito está"
-    },
-    {
-      "src": "img/doble-exposicion.jpg",
-      "caption": "El gozo de servir"
-    }
-  ]
+  "gallery": []
 }
