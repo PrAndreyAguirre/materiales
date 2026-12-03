@@ -7,7 +7,7 @@
     "intro": "Material para estudiar la Palabra, predicar con pasión y llevar a otros a Jesús. Aquí encuentras cada semana la lección de Escuela Sabática, sermones, capacitaciones y la Escuela Misionera Hineni. Todo gratis, para descargar y compartir.",
     "email": "ministro.andrey@gmail.com",
     "whatsapp": "573102675346",
-    "photo": "img/andrey-dorado.jpg",
+    "photo": "img/hero-fondo.jpg",
     "signature": "img/firma.png",
     "org": "Asociación Central de Colombia",
     "quote": {
@@ -22,7 +22,7 @@
       "Ministerios Personales",
       "Escuela Misionera Hineni"
     ],
-    "kicker": "PASTOR"
+    "kicker": "PASTOR · EVANGELISMO · ESCUELA SABÁTICA"
   },
   "areas": [
     {
@@ -97,27 +97,32 @@
         {
           "title": "Los tres principios de Jesús",
           "description": "Seminario para ganar personas como Jesús lo hacía.",
-          "file": "pdfs/los-tres-principios-de-jesus.pdf"
+          "file": "pdfs/los-tres-principios-de-jesus.pdf",
+          "thumb": "img/previas/los-tres-principios-de-jesus.jpg"
         },
         {
           "title": "Seminario Poder",
           "description": "Capacitación sobre el poder para testificar.",
-          "file": "pdfs/seminario-poder.pdf"
+          "file": "pdfs/seminario-poder.pdf",
+          "thumb": "img/previas/seminario-poder.jpg"
         },
         {
           "title": "The Listening Mission",
           "description": "Escuchar primero: la misión que abre corazones.",
-          "file": "pdfs/the-listening-mission.pdf"
+          "file": "pdfs/the-listening-mission.pdf",
+          "thumb": "img/previas/the-listening-mission.jpg"
         },
         {
           "title": "En medio de fuego amigo",
           "description": "Seminario para enfrentar la oposición dentro y fuera de la iglesia.",
-          "file": "pdfs/en-medio-de-fuego-amigo.pdf"
+          "file": "pdfs/en-medio-de-fuego-amigo.pdf",
+          "thumb": "img/previas/en-medio-de-fuego-amigo.jpg"
         },
         {
           "title": "Pasos claves para ganar amigos",
           "description": "Cómo construir relaciones que llevan a Cristo.",
-          "file": "pdfs/pasos-claves-para-ganar-amigos.pdf"
+          "file": "pdfs/pasos-claves-para-ganar-amigos.pdf",
+          "thumb": "img/previas/pasos-claves-para-ganar-amigos.jpg"
         }
       ]
     },
@@ -131,102 +136,122 @@
         {
           "title": "Manual del Facilitador HINENI 2027",
           "description": "Guía para facilitar las 18 clases del año.",
-          "file": "pdfs/manual-facilitador-hineni-2027.pdf"
+          "file": "pdfs/manual-facilitador-hineni-2027.pdf",
+          "thumb": "img/previas/manual-facilitador-hineni-2027.jpg"
         },
         {
           "title": "Bitácora del Misionero HINENI 2027",
           "description": "Para imprimir y llevar el seguimiento de tu misión.",
-          "file": "pdfs/bitacora-misionero-hineni-2027.pdf"
+          "file": "pdfs/bitacora-misionero-hineni-2027.pdf",
+          "thumb": "img/previas/bitacora-misionero-hineni-2027.jpg"
         },
         {
           "title": "Clase 01 · Hineni llamados a la misión",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-01-hineni-llamados-a-la-mision.pdf"
+          "file": "pdfs/clase-01-hineni-llamados-a-la-mision.pdf",
+          "thumb": "img/previas/clase-01-hineni-llamados-a-la-mision.jpg"
         },
         {
           "title": "Clase 02 · De la Unidad de Acción al Hogar de Esperanza",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-02-de-la-unidad-de-accion-al-hogar-de-esperanza.pdf"
+          "file": "pdfs/clase-02-de-la-unidad-de-accion-al-hogar-de-esperanza.pdf",
+          "thumb": "img/previas/clase-02-de-la-unidad-de-accion-al-hogar-de-esperanza.jpg"
         },
         {
           "title": "Clase 03 · Semana de siembra impactos que abren puertas",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-03-semana-de-siembra-impactos-que-abren-puertas.pdf"
+          "file": "pdfs/clase-03-semana-de-siembra-impactos-que-abren-puertas.pdf",
+          "thumb": "img/previas/clase-03-semana-de-siembra-impactos-que-abren-puertas.jpg"
         },
         {
           "title": "Clase 04 · Encontrar estudiantes y predicar a Cristo en el hogar",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-04-encontrar-estudiantes-y-predicar-a-cristo-en-el-hogar.pdf"
+          "file": "pdfs/clase-04-encontrar-estudiantes-y-predicar-a-cristo-en-el-hogar.pdf",
+          "thumb": "img/previas/clase-04-encontrar-estudiantes-y-predicar-a-cristo-en-el-hogar.jpg"
         },
         {
           "title": "Clase 05 · Cómo dar un estudio bíblico formal",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-05-como-dar-un-estudio-biblico-formal.pdf"
+          "file": "pdfs/clase-05-como-dar-un-estudio-biblico-formal.pdf",
+          "thumb": "img/previas/clase-05-como-dar-un-estudio-biblico-formal.jpg"
         },
         {
           "title": "Clase 06 · Enseñar la verdad con el corazón de Cristo",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-06-ensenar-la-verdad-con-el-corazon-de-cristo.pdf"
+          "file": "pdfs/clase-06-ensenar-la-verdad-con-el-corazon-de-cristo.pdf",
+          "thumb": "img/previas/clase-06-ensenar-la-verdad-con-el-corazon-de-cristo.jpg"
         },
         {
           "title": "Clase 07 · Predicar Nuevas todas las cosas en mi hogar",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-07-predicar-nuevas-todas-las-cosas-en-mi-hogar.pdf"
+          "file": "pdfs/clase-07-predicar-nuevas-todas-las-cosas-en-mi-hogar.pdf",
+          "thumb": "img/previas/clase-07-predicar-nuevas-todas-las-cosas-en-mi-hogar.jpg"
         },
         {
           "title": "Clase 08 · Nuevas todas las cosas el llamado y la cosecha",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-08-nuevas-todas-las-cosas-el-llamado-y-la-cosecha.pdf"
+          "file": "pdfs/clase-08-nuevas-todas-las-cosas-el-llamado-y-la-cosecha.pdf",
+          "thumb": "img/previas/clase-08-nuevas-todas-las-cosas-el-llamado-y-la-cosecha.jpg"
         },
         {
           "title": "Clase 09 · Cuidar la cosecha",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-09-cuidar-la-cosecha.pdf"
+          "file": "pdfs/clase-09-cuidar-la-cosecha.pdf",
+          "thumb": "img/previas/clase-09-cuidar-la-cosecha.jpg"
         },
         {
           "title": "Clase 10 · Cada nuevo creyente, un misionero",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-10-cada-nuevo-creyente-un-misionero.pdf"
+          "file": "pdfs/clase-10-cada-nuevo-creyente-un-misionero.pdf",
+          "thumb": "img/previas/clase-10-cada-nuevo-creyente-un-misionero.jpg"
         },
         {
           "title": "Clase 11 · Renovar el pacto",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-11-renovar-el-pacto.pdf"
+          "file": "pdfs/clase-11-renovar-el-pacto.pdf",
+          "thumb": "img/previas/clase-11-renovar-el-pacto.jpg"
         },
         {
           "title": "Clase 12 · Impactos para Jesús hace nuevas todas las cosas",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-12-impactos-para-jesus-hace-nuevas-todas-las-cosas.pdf"
+          "file": "pdfs/clase-12-impactos-para-jesus-hace-nuevas-todas-las-cosas.pdf",
+          "thumb": "img/previas/clase-12-impactos-para-jesus-hace-nuevas-todas-las-cosas.jpg"
         },
         {
           "title": "Clase 13 · Responder preguntas difíciles con amor",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-13-responder-preguntas-dificiles-con-amor.pdf"
+          "file": "pdfs/clase-13-responder-preguntas-dificiles-con-amor.pdf",
+          "thumb": "img/previas/clase-13-responder-preguntas-dificiles-con-amor.jpg"
         },
         {
           "title": "Clase 14 · Preparar Jesús hace nuevas todas las cosas",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-14-preparar-jesus-hace-nuevas-todas-las-cosas.pdf"
+          "file": "pdfs/clase-14-preparar-jesus-hace-nuevas-todas-las-cosas.pdf",
+          "thumb": "img/previas/clase-14-preparar-jesus-hace-nuevas-todas-las-cosas.jpg"
         },
         {
           "title": "Clase 15 · La cosecha en su tiempo",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-15-la-cosecha-en-su-tiempo.pdf"
+          "file": "pdfs/clase-15-la-cosecha-en-su-tiempo.pdf",
+          "thumb": "img/previas/clase-15-la-cosecha-en-su-tiempo.jpg"
         },
         {
           "title": "Clase 16 · Consolidar desde el primer día",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-16-consolidar-desde-el-primer-dia.pdf"
+          "file": "pdfs/clase-16-consolidar-desde-el-primer-dia.pdf",
+          "thumb": "img/previas/clase-16-consolidar-desde-el-primer-dia.jpg"
         },
         {
           "title": "Clase 17 · De nuevo creyente a discípulo",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-17-de-nuevo-creyente-a-discipulo.pdf"
+          "file": "pdfs/clase-17-de-nuevo-creyente-a-discipulo.pdf",
+          "thumb": "img/previas/clase-17-de-nuevo-creyente-a-discipulo.jpg"
         },
         {
           "title": "Clase 18 · Un Hogar de Esperanza que se multiplica",
           "description": "Presentación de la clase en PDF.",
-          "file": "pdfs/clase-18-un-hogar-de-esperanza-que-se-multiplica.pdf"
+          "file": "pdfs/clase-18-un-hogar-de-esperanza-que-se-multiplica.pdf",
+          "thumb": "img/previas/clase-18-un-hogar-de-esperanza-que-se-multiplica.jpg"
         }
       ],
       "image": "img/logo-viviendo-la-mision.png"
