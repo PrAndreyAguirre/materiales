@@ -107,7 +107,7 @@
     $("footer-name").textContent = s.title || "";
     $("footer-org").textContent = s.org || "";
     $("kicker").textContent = s.kicker || "PASTOR";
-    if (s.photo) $("photo").src = s.photo; else $("photo").remove();
+    
     if (s.signature) $("signature").src = s.signature;
 
     // nombre en trama de puntos, una palabra por línea
