@@ -117,7 +117,7 @@
 
     // frase: acento en la segunda parte
     const parts = String(s.tagline || "").split(/,\s*/);
-    $("tagline").innerHTML = esc(parts[0] || "") + (parts[1] ? ",<br><b>" + esc(parts[1]) + "</b>" : "");
+    $("tagline").innerHTML = esc(parts[0] || "") + (parts[1] ? ", <b>" + esc(parts[1]) + "</b>" : "");
     $("role").textContent = s.role || s.subtitle || "";
     $("meta").textContent = [s.org, s.verse].filter(Boolean).join(" · ");
 
@@ -137,20 +137,26 @@
     if (qd.text) { $("quoteText").textContent = qd.text; $("quoteCite").textContent = qd.author || ""; }
     else $("cita").remove();
 
-    // materiales por área
-    const LIM = 5;
+    // materiales por área: tarjetas con vista previa y "ver más"
+    const LIM = 4;
     $("areas").innerHTML = areas.map((a, i) => {
       const links = (a.links || []).map((l) =>
         `<a class="pill" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)} →</a>`).join("");
       const img = a.image ? `<img src="${esc(safeUrl(a.image))}" alt="">` : "";
       const ms = a.materials || [];
-      const rows = ms.map((m, j) => `
-        <li${j >= LIM ? " hidden data-extra" : ""}>
-          <span class="n">${String(j + 1).padStart(2, "0")}</span>
-          <a class="t" href="${esc(safeUrl(m.file))}" target="_blank" rel="noopener"><b>${esc(m.title)}</b><small>${esc(m.description)}</small></a>
-          ${m.folder ? `<a class="dl" href="${esc(safeUrl(m.file))}" target="_blank" rel="noopener">ABRIR CARPETA ↗</a>` : `<a class="dl" href="${esc(safeUrl(m.file))}" download>DESCARGAR ↓</a>`}
-        </li>`).join("");
-      const list = ms.length ? `<ul class="rows">${rows}</ul>` + (ms.length > LIM ? `<button class="more" data-more>VER LOS ${ms.length} ↓</button>` : "")
+      const cards = ms.map((m, j) => {
+        const thumb = m.thumb
+          ? `<img loading="lazy" alt="Vista previa de ${esc(m.title)}" src="${esc(safeUrl(m.thumb))}">`
+          : `<span class="ph"><b>${String(j + 1).padStart(2, "0")}</b><i>${m.folder ? "CARPETA" : "PDF"}</i></span>`;
+        const btn = m.folder
+          ? `<a class="dl" href="${esc(safeUrl(m.file))}" target="_blank" rel="noopener">ABRIR CARPETA ↗</a>`
+          : `<a class="dl" href="${esc(safeUrl(m.file))}" download>DESCARGAR ↓</a>`;
+        return `<li class="card"${j >= LIM ? " hidden data-extra" : ""}>
+          <a class="thumb" href="${esc(safeUrl(m.file))}" target="_blank" rel="noopener">${thumb}</a>
+          <div class="cbody"><b>${esc(m.title)}</b><small>${esc(m.description)}</small>${btn}</div>
+        </li>`;
+      }).join("");
+      const list = ms.length ? `<ul class="cards">${cards}</ul>` + (ms.length > LIM ? `<button class="more" data-more>VER MÁS · ${ms.length - LIM} ↓</button>` : "")
         : `<p class="empty">Pronto, aquí aparecerá el material de cada semana.</p>`;
       return `<article class="area reveal" id="${esc(a.id)}">
         <div class="area-head"><span class="area-no">${String(i + 1).padStart(2, "0")}</span>
@@ -164,7 +170,9 @@
       const ul = b.previousElementSibling, open = b.dataset.open !== "1";
       ul.querySelectorAll("[data-extra]").forEach((li) => (li.hidden = !open));
       b.dataset.open = open ? "1" : "0";
-      b.textContent = open ? "VER MENOS ↑" : `VER LOS ${ul.children.length} ↓`;
+      const extra = ul.querySelectorAll("[data-extra]").length;
+      b.textContent = open ? "VER MENOS ↑" : `VER MÁS · ${extra} ↓`;
+      if (!open) b.closest(".area").scrollIntoView({ block: "start" });
     });
 
     // videos
