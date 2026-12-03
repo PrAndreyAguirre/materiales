@@ -369,6 +369,14 @@
     {
       "src": "img/oracion.jpg",
       "caption": "En oración"
+    },
+    {
+      "src": "img/pergamino.jpg",
+      "caption": "Escrito está"
+    },
+    {
+      "src": "img/doble-exposicion.jpg",
+      "caption": "El gozo de servir"
     }
   ]
 }
