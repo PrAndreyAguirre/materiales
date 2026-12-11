@@ -38,6 +38,12 @@
       ],
       "materials": [
         {
+          "title": "Lección 11 · Manifestación profética en momentos cruciales",
+          "description": "Estudio, guía del maestro y presentación",
+          "file": "https://asocentral-my.sharepoint.com/:f:/g/personal/evangelismo_asocentral_org/IgAN5lhPUmO2R62BP-o4JasfAcZB4VtOXjbOWzSLRYOzYtM?e=yfUZdA",
+          "folder": true
+        },
+        {
           "title": "Lección 10 · Autoridad y relevancia proféticas",
           "description": "Estudio, guía del maestro y presentación",
           "file": "https://asocentral-my.sharepoint.com/:f:/g/personal/evangelismo_asocentral_org/IgAN5lhPUmO2R62BP-o4JasfAcZB4VtOXjbOWzSLRYOzYtM?e=yfUZdA",
@@ -280,6 +286,12 @@
     }
   ],
   "videos": [
+    {
+      "type": "instagram",
+      "id": "Dgyk17HtGRD",
+      "title": "Video en Instagram",
+      "description": "@ministro_andrey"
+    },
     {
       "type": "instagram",
       "id": "Df993cARuXH",
