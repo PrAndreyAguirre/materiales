@@ -38,10 +38,11 @@
       ],
       "materials": [
         {
-          "title": "Lección 11 · Manifestación profética en momentos cruciales",
+          "title": "Lección 11 · Manifestación profética en tiempos de crisis",
           "description": "Estudio, guía del maestro y presentación",
           "file": "https://asocentral-my.sharepoint.com/:f:/g/personal/evangelismo_asocentral_org/IgAN5lhPUmO2R62BP-o4JasfAcZB4VtOXjbOWzSLRYOzYtM?e=yfUZdA",
-          "folder": true
+          "folder": true,
+          "thumb": "img/lecciones/leccion-11.jpg"
         },
         {
           "title": "Lección 10 · Autoridad y relevancia proféticas",
